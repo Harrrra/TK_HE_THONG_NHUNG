@@ -38,7 +38,11 @@ TK_HE_THONG_NHUNG/
 ├── README.md
 ├── .gitignore
 ├── constraints/
+<<<<<<< HEAD
 │   └── parking.xdc
+=======
+│   └── arty_a7_35.xdc
+>>>>>>> baedb7f84f0e11a4d05c4031410bbbaaee509ae2
 ├── ip/
 │   └── parking_ip_1_0/
 ├── block_design/
@@ -64,7 +68,11 @@ Testbench cấu hình DEBOUNCE xuống 20 chu kỳ để rút ngắn thời gian
 ## Triển khai MicroBlaze
 
 1. Mở block design hệ thống trong `block_design/system/`.
+<<<<<<< HEAD
 2. Kiểm tra địa chỉ AXI, kết nối chân và ràng buộc board trong `constraints/parking.xdc`.
+=======
+2. Kiểm tra địa chỉ AXI, kết nối chân và ràng buộc board trong `constraints/arty_a7_35.xdc`.
+>>>>>>> baedb7f84f0e11a4d05c4031410bbbaaee509ae2
 3. Chạy synthesis, implementation và tạo bitstream trong Vivado.
 4. Export hardware (XSA), sau đó tạo platform và ứng dụng standalone cho MicroBlaze trong Vitis.
 5. Nạp bitstream, chạy ứng dụng và kiểm tra trạng thái qua LED/UART.
@@ -75,4 +83,8 @@ Báo cáo kèm theo mô tả kịch bản kiểm tra trên kit. Kết quả mô 
 
 ## Tài liệu
 
+<<<<<<< HEAD
 - Báo cáo: [`report/BaoCao_ParkingIP_LaTeX.pdf`](report/BaoCao_ParkingIP_LaTeX.pdf)
+=======
+- Báo cáo: [`report/BaoCao_ParkingIP_LaTeX.pdf`](report/BaoCao_ParkingIP_LaTeX.pdf)
+>>>>>>> baedb7f84f0e11a4d05c4031410bbbaaee509ae2
