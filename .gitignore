@@ -1,0 +1,20 @@
+# Vivado generated files
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.wcfg
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.tmp/
+
+# Vitis generated files
+_ide/
+build/
+logs/
+*.elf

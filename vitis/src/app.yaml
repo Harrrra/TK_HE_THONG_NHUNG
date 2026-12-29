@@ -1,0 +1,4 @@
+domain_path: D:\vivado-boards-master\Vitis\TK_Parking\Micro\export\Micro\sw\standalone_microblaze_0
+app_src_dir: D:\vivado-boards-master\Vitis\2025.2\Vitis\data\embeddedsw\lib\sw_apps\hello_world
+template: hello_world
+lang: c
