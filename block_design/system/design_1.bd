@@ -255,7 +255,7 @@
       },
       "parking_ip_0": {
         "vlnv": "xilinx.com:user:parking_ip:1.2",
-        "ip_revision": "1",
+        "ip_revision": "4",
         "xci_name": "design_1_parking_ip_0_1",
         "xci_path": "ip\\design_1_parking_ip_0_1\\design_1_parking_ip_0_1.xci",
         "inst_hier_path": "parking_ip_0",

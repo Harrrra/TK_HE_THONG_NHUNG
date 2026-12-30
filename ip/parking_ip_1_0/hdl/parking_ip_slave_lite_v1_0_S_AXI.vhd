@@ -88,7 +88,7 @@ architecture arch_imp of parking_ip_slave_lite_v1_0_S_AXI is
 	constant OPT_MEM_ADDR_BITS : integer := 2;
 
 	-- Thanh ghi ghi được:
-	--   0x00 CTRL     : bit0 = clear (tự xoá sau 1 chu kỳ)
+	--   0x00 CTRL     : bit0 = clear (tự xoá sau 1 chu kỳ, xoá luôn các cờ bit2, bit3 của STATUS)
 	--   0x04 CAPACITY : sức chứa tối đa (4 bit thấp)
 	--   0x10 DEBOUNCE : số chu kỳ clock cần ổn định (mặc định C_DEBOUNCE_CYCLES)
 	signal slv_reg0	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
@@ -97,13 +97,17 @@ architecture arch_imp of parking_ip_slave_lite_v1_0_S_AXI is
 
 	-- Thanh ghi chỉ đọc (lấy từ parking_core):
 	--   0x08 COUNT    : số xe đang đỗ
-	--   0x0C STATUS   : bit0 = full, bit1 = empty
+	--   0x0C STATUS   : bit0 = full, bit1 = empty,
+	--                   bit2 = có xe vào khi đầy (giữ tới clear),
+	--                   bit3 = có xe ra khi rỗng (giữ tới clear)
 	signal reg_count	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 	signal reg_status	:std_logic_vector(C_S_AXI_DATA_WIDTH-1 downto 0);
 
 	signal core_count	: std_logic_vector(3 downto 0);
 	signal core_full	: std_logic;
 	signal core_empty	: std_logic;
+	signal core_in_blk	: std_logic;
+	signal core_out_blk	: std_logic;
 
 	signal byte_index	: integer;
 
@@ -288,11 +292,13 @@ begin
 	-- Đưa COUNT và STATUS vào thanh ghi đọc
 	reg_count <= std_logic_vector(resize(unsigned(core_count), C_S_AXI_DATA_WIDTH));
 
-	process (core_full, core_empty)
+	process (core_full, core_empty, core_in_blk, core_out_blk)
 	begin
 	  reg_status <= (others => '0');
 	  reg_status(0) <= core_full;
 	  reg_status(1) <= core_empty;
+	  reg_status(2) <= core_in_blk;
+	  reg_status(3) <= core_out_blk;
 	end process;
 
 	-- Ngõ ra ra ngoài IP
@@ -312,7 +318,9 @@ begin
 			btn_out         => btn_out,
 			count           => core_count,
 			full            => core_full,
-			empty           => core_empty
+			empty           => core_empty,
+			in_blocked      => core_in_blk,
+			out_blocked     => core_out_blk
 		);
 
 	-- User logic ends

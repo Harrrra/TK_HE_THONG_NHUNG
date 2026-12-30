@@ -4,7 +4,7 @@
     "xci_name": "design_2_parking_ip_0_1",
     "cell_name": "parking_ip_0",
     "component_reference": "xilinx.com:user:parking_ip:1.2",
-    "ip_revision": "1",
+    "ip_revision": "4",
     "gen_directory": "../../../../../../Parking_Final.gen/sources_1/bd/design_2/ip/design_2_parking_ip_0_1",
     "parameters": {
       "component_parameters": {
@@ -35,7 +35,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "1" } ],
+        "IPREVISION": [ { "value": "4" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Parking_Final.gen/sources_1/bd/design_2/ip/design_2_parking_ip_0_1" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
@@ -184,5 +184,5 @@
       }
     }
   },
-  "checksum": "e05c1d34"
+  "checksum": "7e510e92"
 }

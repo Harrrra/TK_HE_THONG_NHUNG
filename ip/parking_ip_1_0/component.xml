@@ -266,7 +266,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>65efd672</spirit:value>
+            <spirit:value>fa05770e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -282,7 +282,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>65efd672</spirit:value>
+            <spirit:value>fa05770e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -906,18 +906,18 @@
         <xilinx:taxonomy>/Basic_Elements</xilinx:taxonomy>
       </xilinx:taxonomies>
       <xilinx:displayName>parking_ip_v1.0</xilinx:displayName>
-      <xilinx:coreRevision>1</xilinx:coreRevision>
+      <xilinx:coreRevision>4</xilinx:coreRevision>
       <xilinx:upgrades>
         <xilinx:canUpgradeFrom>xilinx.com:user:parking_ip:1.0</xilinx:canUpgradeFrom>
         <xilinx:canUpgradeFrom>xilinx.com:user:parking_ip:1.1</xilinx:canUpgradeFrom>
       </xilinx:upgrades>
-      <xilinx:coreCreationDateTime>2026-12-18T11:21:43Z</xilinx:coreCreationDateTime>
+      <xilinx:coreCreationDateTime>2026-12-30T03:29:40Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2025.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="7c46a31e"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="c30980da"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="7ad78c09"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="75438945"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="50b6683c"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="5d62e5bf"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="b60061d2"/>

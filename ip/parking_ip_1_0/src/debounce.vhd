@@ -4,11 +4,11 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity debounce is
     port (
-        clk       : in  std_logic;
-        rstn      : in  std_logic;
-        cycles    : in  unsigned(31 downto 0);  -- số chu kỳ clock cần ổn định
-        btn_raw   : in  std_logic;
-        btn_pulse : out std_logic
+        clk             : in  std_logic;
+        rstn            : in  std_logic;
+        debounce_cycles : in  unsigned(31 downto 0);  -- từ thanh ghi DEBOUNCE
+        btn_raw         : in  std_logic;
+        btn_pulse       : out std_logic
     );
 end debounce;
 
@@ -34,7 +34,7 @@ begin
 
                 -- lọc nhiễu
                 if sync1 /= stable then
-                    if (cnt + 1) >= cycles then   -- an toàn cả khi cycles = 0 hoặc 1
+                    if cnt + 1 >= debounce_cycles then
                         stable <= sync1;
                         cnt    <= (others => '0');
                     else

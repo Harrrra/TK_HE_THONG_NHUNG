@@ -122,32 +122,34 @@ module parking_ip_tb;
     axi_wr(REG_CTRL, 1);
     #100;
     axi_rd(REG_COUNT, v);     check("COUNT sau clear", v, 0);
-    axi_rd(REG_STATUS, v);    check("STATUS (empty = bit1)", v, 2);
+    axi_rd(REG_STATUS, v);    check("STATUS (empty = bit1)", v & 32'h3, 2);
     check("chan empty", empty_0, 1);
 
     // 3. 2 xe vào -> đầy
     press_in; press_in;
     axi_rd(REG_COUNT, v);     check("COUNT sau 2 xe vao", v, 2);
-    axi_rd(REG_STATUS, v);    check("STATUS (full = bit0)", v, 1);
+    axi_rd(REG_STATUS, v);    check("STATUS (full = bit0)", v & 32'h3, 1);
     check("chan full", full_0, 1);
     check("count_0 ngo ra", count_0, 2);
 
     // 4. xe thứ 3 bị chặn
     press_in;
     axi_rd(REG_COUNT, v);     check("COUNT khi day (bi chan)", v, 2);
+    axi_rd(REG_STATUS, v);    check("bao day (bit2)", v, 5);    // 0101
 
     // 5. xe ra
     press_out;
     axi_rd(REG_COUNT, v);     check("COUNT sau 1 xe ra", v, 1);
-    axi_rd(REG_STATUS, v);    check("STATUS (con cho)", v, 0);
+    axi_rd(REG_STATUS, v);    check("STATUS (con cho)", v & 32'h3, 0);
 
     press_out;
     axi_rd(REG_COUNT, v);     check("COUNT sau khi ra het", v, 0);
-    axi_rd(REG_STATUS, v);    check("STATUS (empty = bit1)", v, 2);
+    axi_rd(REG_STATUS, v);    check("STATUS (empty = bit1)", v & 32'h3, 2);
 
     // 6. xe ra khi bãi rỗng: không được âm
     press_out;
     axi_rd(REG_COUNT, v);     check("COUNT khi rong (khong am)", v, 0);
+    axi_rd(REG_STATUS, v);    check("bao rong (bit3)", v, 14);  // 1110
 
     // 7. ghi vào thanh ghi chỉ đọc bị bỏ qua
     axi_wr(REG_COUNT, 5);
